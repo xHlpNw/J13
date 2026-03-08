@@ -1,0 +1,23 @@
+:root {
+    --bg: #f6f7f9;
+    --accent-color: #0da2e7;
+    --first-color: white;
+    --second-color: #e8eaed;
+    --font-fam: Helvetica, sans-serif;
+    --font-color: #131720;
+    --font-reversed-color: white;
+    --second-font-color: #6a7181;
+    --task-list-panel-color: #f0f2f4;
+    --task-panel-color: white;
+    --radius: 0.7rem;
+    --pad: 10px;
+}
+
+.dark {
+    --font-color: white;
+    --bg: #0f121a;
+    --first-color: #181c25;
+    --second-color: #262b36;
+    --task-list-panel-color: #181c25;
+    --task-panel-color: #181c25;
+}
