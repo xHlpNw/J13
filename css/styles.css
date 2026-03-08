@@ -132,7 +132,7 @@ img {
 }
 
 .with-bottom-border {
-    border-bottom: 1px var(--font-color) solid;
+    border-bottom: 1px var(--second-font-color) solid;
     padding: var(--pad);
 }
 
