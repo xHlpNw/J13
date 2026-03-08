@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Менеджер задач."/>
+  <meta name="author" content="Алексашин А.С.">
+  <title>Task Manager</title>
+ </head>
+ <body>
+  <main>
+    <div class="inline-div">
+        <h1>Доска задач</h1>
+        <button type="button" id="theme-change-btn"><img src="images/theme-icon.png"/></button>
+    </div>
+    <div class="inline-div search-area">
+        <input type="text" placeholder="Поиск задач" id="search-panel"/>
+        <select id="sorting">
+            <option value="">Без сортировки</option>
+            <option value="priority-sort">По приоритету</option>
+            <option value="deadline-sort">По дедлайну</option>
+        </select>
+        <select id="grouping">
+            <option value="">Без группировки</option>
+            <option value="category-group">По категории</option>
+        </select>
+    </div>
+    <section class="inline-div create-area">
+        <input type="text" placeholder="Новая задача" id="task-name"/>
+        <select id="priority">
+            <option value="" selected>Не указан</option>
+            <option value="low">Низкий</option>
+            <option value="middle">Средний</option>
+            <option value="hign">Высокий</option>
+        </select>
+        <select id="category">
+            <option value="" selected>Не указан</option>
+            <option value="new-category">Создать категорию</option>
+        </select>
+        <input type="date" id="deadline"/>
+        <button type="button" id="create-task-button">+ Добавить</button>
+    </section>
+    <section class="inline-div">
+        <div class="task-list-panel">
+            <div class="inline-div">
+                <h2>Сделать</h2>
+                <label class="task-count-label" id="to-do-count">3</label>
+            </div>
+            <ul class="task-list" id="to-do-list">
+                <li>
+                    <div class="task-panel">
+                        <div class="inline-div">
+                            <h3 class="task-name-label">Задача</h3>
+                            <div class="redact-buttons">
+                                <button class="button" name="redact-button"><img src="images/redact-icon.png"/></button>
+                                <button class="button" name="delete-button"><img src="images/delete-icon.png"/></button>
+                            </div>
+                        </div>
+                        <div class="inline-div without-spaces">
+                            <label name="task-priority">Высокий</label>
+                            <label name="task-category">Категория</label>
+                            <label name="task-deadline">18 мар</label>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="task-panel">
+                        <div class="inline-div">
+                            <h3 class="task-name-label">Задача</h3>
+                            <div class="redact-buttons">
+                                <button class="button" name="redact-button"><img src="images/redact-icon.png"/></button>
+                                <button class="button" name="delete-button"><img src="images/delete-icon.png"/></button>
+                            </div>
+                        </div>
+                        <div class="inline-div without-spaces">
+                            <label name="task-priority">Высокий</label>
+                            <label name="task-category">Категория</label>
+                            <label name="task-deadline">18 мар</label>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="task-list-panel">
+            <div class="inline-div">
+                <h2>В работе</h2>
+                <label class="task-count-label" id="to-do-count">0</label>
+            </div>
+            <ul class="task-list" id="to-do-list">
+                
+            </ul>
+        </div>
+
+        <div class="task-list-panel">
+            <div class="inline-div">
+                <h2>Готово</h2>
+                <label class="task-count-label" id="to-do-count">1</label>
+            </div>
+            <ul class="task-list" id="to-do-list">
+                <li>
+                    <div class="task-panel">
+                        <div class="inline-div">
+                            <h3 class="task-name-label">Задача</h3>
+                            <div class="redact-buttons">
+                                <button class="button" name="redact-button"><img src="images/redact-icon.png"/></button>
+                                <button class="button" name="delete-button"><img src="images/delete-icon.png"/></button>
+                            </div>
+                        </div>
+                        <div class="inline-div without-spaces">
+                            <label name="task-priority">Высокий</label>
+                            <label name="task-category">Категория</label>
+                            <label name="task-deadline">18 мар</label>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+  </main>
+ </body>
+</html>
