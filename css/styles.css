@@ -214,3 +214,27 @@ img {
     padding: calc(var(--pad) / 4) calc(var(--pad) / 2);
     border-radius: var(--radius);
 }
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 300px;
+}
+
+.hidden {
+    display: none;
+}

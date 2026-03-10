@@ -1,4 +1,4 @@
-export class Task {
+class Task {
     constructor({
         id, title, deadline = null,
         priority = "none", categoryId = null

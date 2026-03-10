@@ -1,4 +1,4 @@
-export class Category {
+class Category {
     constructor(id, name, color = "#cccccc") {
         this.id = id;
         this.name = name;

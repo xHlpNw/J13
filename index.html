@@ -44,6 +44,17 @@
         <button type="button" id="create-task-button">+ Добавить</button>
     </section>
 
+    <div id="category-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Новая категория</h3>
+
+            <input id="category-name" type="text" placeholder="Название категории">
+
+            <button id="create-category-btn">Создать</button>
+            <button id="cancel-category-btn">Отмена</button>
+        </div>
+    </div>
+
     <section class="inline-div lists-area">
         <div class="task-list-panel">
             <div class="inline-div with-bottom-border">
@@ -51,38 +62,6 @@
                 <label class="task-count-label" id="to-do-count">3</label>
             </div>
             <ul class="task-list" id="to-do-list">
-                <li>
-                    <div class="task-panel">
-                        <div class="inline-div">
-                            <h3 class="task-name-label">Задача</h3>
-                            <div class="redact-buttons">
-                                <button class="button" name="redact-button"><img src="images/redact-icon.png"/></button>
-                                <button class="button" name="delete-button"><img src="images/delete-icon.png"/></button>
-                            </div>
-                        </div>
-                        <div class="inline-div without-spaces">
-                            <label name="task-priority">Высокий</label>
-                            <label name="task-category">Категория</label>
-                            <label name="task-deadline">18 мар</label>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <div class="task-panel">
-                        <div class="inline-div">
-                            <h3 class="task-name-label">Задача</h3>
-                            <div class="redact-buttons">
-                                <button class="button" name="redact-button"><img src="images/redact-icon.png"/></button>
-                                <button class="button" name="delete-button"><img src="images/delete-icon.png"/></button>
-                            </div>
-                        </div>
-                        <div class="inline-div without-spaces">
-                            <label name="task-priority">Высокий</label>
-                            <label name="task-category">Категория</label>
-                            <label name="task-deadline">18 мар</label>
-                        </div>
-                    </div>
-                </li>
             </ul>
         </div>
 
@@ -92,7 +71,6 @@
                 <label class="task-count-label" id="in-progress-count">0</label>
             </div>
             <ul class="task-list" id="in-progress-list">
-                
             </ul>
         </div>
 
@@ -102,26 +80,17 @@
                 <label class="task-count-label" id="finished-count">1</label>
             </div>
             <ul class="task-list" id="finished-list">
-                <li>
-                    <div class="task-panel">
-                        <div class="inline-div">
-                            <h3 class="task-name-label">Задача</h3>
-                            <div class="redact-buttons">
-                                <button class="button" name="redact-button"><img src="images/redact-icon.png"/></button>
-                                <button class="button" name="delete-button"><img src="images/delete-icon.png"/></button>
-                            </div>
-                        </div>
-                        <div class="inline-div without-spaces">
-                            <label name="task-priority">Высокий</label>
-                            <label name="task-category">Категория</label>
-                            <label name="task-deadline">18 мар</label>
-                        </div>
-                    </div>
-                </li>
             </ul>
         </div>
     </section>
   </main>
+  <script src="js/model/category.js"></script>
+  <script src="js/model/status.js"></script>
+  <script src="js/model/priority.js"></script>
+  <script src="js/model/task.js"></script>
+  <script src="js/state.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/categoryService.js"></script>
+  <script src="js/taskService.js"></script>
  </body>
 </html>
