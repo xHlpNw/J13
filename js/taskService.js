@@ -76,5 +76,68 @@ function createTaskElement(task) {
         li.remove();
         updateTaskCounts();
     });
+
+    let redactButton = li.querySelector('button[name="redact-button"]');
+    redactButton.addEventListener("click", () => {
+    startEditingTask(li, task);
+});
     return li;
+}
+
+function startEditingTask(li, task) {
+    let titleLabel = li.querySelector(".task-name-label");
+    let inlineDiv = li.querySelector(".inline-div.without-spaces");
+    inlineDiv.classList.add("editing");
+    let currentTitle = task.title;
+    let currentPriority = task.priority;
+    let currentCategoryId = task.categoryId;
+    let currentDeadline = task.deadline;
+
+    let titleInput = document.createElement("input");
+    titleInput.type = "text";
+    titleInput.value = currentTitle;
+    titleInput.className = "task-edit-title";
+    let prioritySelect = document.createElement("select");
+    ["none", "low", "medium", "high"].forEach(prior => {
+        let option = document.createElement("option");
+        option.value = prior;
+        option.textContent = getPriorityLabel(prior);
+        if (prior === currentPriority) option.selected = true;
+        prioritySelect.appendChild(option);
+    });
+    let categorySelect = document.createElement("select");
+    let defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Не указана";
+    categorySelect.appendChild(defaultOption);
+    state.categories.forEach(cat => {
+        let option = document.createElement("option");
+        option.value = cat.id;
+        option.textContent = cat.name;
+        if (cat.id === currentCategoryId) option.selected = true;
+        categorySelect.appendChild(option);
+    });
+    let deadlineInput = document.createElement("input");
+    deadlineInput.type = "date";
+    deadlineInput.value = task.deadline || "";
+
+    let saveButton = document.createElement("button");
+    saveButton.textContent = "Сохранить";
+    let cancelButton = document.createElement("button");
+    cancelButton.textContent = "Отмена";
+    titleLabel.replaceWith(titleInput);
+    inlineDiv.innerHTML = "";
+    inlineDiv.append(prioritySelect, categorySelect, deadlineInput, saveButton, cancelButton);
+    saveButton.addEventListener("click", () => {
+        task.title = titleInput.value.trim() || task.title;
+        task.priority = prioritySelect.value;
+        task.categoryId = categorySelect.value || null;
+        task.deadline = deadlineInput.value || null;
+        let newLi = createTaskElement(task);
+        li.replaceWith(newLi);
+    });
+    cancelButton.addEventListener("click", () => {
+        let newLi = createTaskElement(task);
+        li.replaceWith(newLi);
+    });
 }

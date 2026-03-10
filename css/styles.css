@@ -215,6 +215,14 @@ img {
     border-radius: var(--radius);
 }
 
+.inline-div.without-spaces.editing {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: start;
+    justify-content: start;
+}
+
 .modal {
     position: fixed;
     top: 0;
