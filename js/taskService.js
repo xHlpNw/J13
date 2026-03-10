@@ -2,6 +2,7 @@ const taskNameInput = document.getElementById("task-name");
 const prioritySelect = document.getElementById("priority");
 const deadlineInput = document.getElementById("deadline");
 const createTaskButton = document.getElementById("create-task-button");
+const deleteButtons = document.querySelectorAll('button[name="delete-button"]');
 
 createTaskButton.addEventListener("click", createTaskFromForm);
 
@@ -67,5 +68,13 @@ function createTaskElement(task) {
             </div>
         </div>
     `;
+    li.dataset.id = task.id;
+    let deleteButton = li.querySelector('button[name="delete-button"]');
+    deleteButton.addEventListener("click", () => {
+        let index = state.tasks.findIndex(t => t.id === task.id);
+        if (index > -1) state.tasks.splice(index, 1);
+        li.remove();
+        updateTaskCounts();
+    });
     return li;
 }
