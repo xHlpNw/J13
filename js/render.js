@@ -1,4 +1,5 @@
 let sortingSelect = document.getElementById("sorting");
+let searchInput = document.getElementById("search-panel");
 
 function createTaskElement(task) {
     let li = document.createElement("li");
@@ -165,9 +166,18 @@ function clearTaskLists() {
 
 function renderAllTasks() {
     clearTaskLists();
-    let tasks = sortTasks(state.tasks, state.sorting || "");
+    let tasks = [...state.tasks];
+    let query = (state.search || "").toLowerCase();
+    if (query) {
+        tasks = tasks.filter(task => {
+            let titleMatch = task.title.toLowerCase().includes(query);
+            let categoryName = getCategoryName(task.categoryId);
+            let categoryMatch = categoryName.toLowerCase().includes(query);
+            return titleMatch || categoryMatch;
+        });
+    }
+    tasks = sortTasks(tasks, state.sorting || "");
     tasks.forEach(task => renderTask(task));
-
     updateTaskCounts();
 }
 
@@ -175,5 +185,11 @@ sortingSelect.addEventListener("change", () => {
     state.sorting = sortingSelect.value;
     saveState();
     renderAllTasks(); 
+});
+
+searchInput.addEventListener("input", () => {
+  state.search = searchInput.value.trim().toLowerCase();
+  saveState();
+  renderAllTasks();
 });
 

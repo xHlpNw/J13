@@ -1,5 +1,6 @@
 let state = {
     tasks: [],
     categories: [],
-    sorting: ""
+    sorting: "",
+    search: ""
 };

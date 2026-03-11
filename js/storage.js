@@ -14,9 +14,11 @@ function loadState() {
 state = loadState();
 
 document.addEventListener("DOMContentLoaded", () => {
-    const sortingSelect = document.getElementById("sorting");
     if (sortingSelect && state.sorting) {
         sortingSelect.value = state.sorting;
+    }
+    if (searchInput && state.search) {
+        searchInput.value = state.search;
     }
     renderState();
 });
