@@ -57,7 +57,6 @@ function createTaskElement(task) {
 function startEditingTask(li, task) {
     let titleLabel = li.querySelector(".task-name-label");
     let inlineDiv = li.querySelector(".inline-div.without-spaces");
-    inlineDiv.classList.add("editing");
     let currentTitle = task.title;
     let currentPriority = task.priority;
     let currentCategoryId = task.categoryId;
@@ -92,9 +91,9 @@ function startEditingTask(li, task) {
     deadlineInput.value = task.deadline || "";
 
     let saveButton = document.createElement("button");
-    saveButton.textContent = "Сохранить";
+    saveButton.innerHTML = `<img src="images/save-icon.png" class="icon-invertible"/>`;
     let cancelButton = document.createElement("button");
-    cancelButton.textContent = "Отмена";
+    cancelButton.innerHTML = `<img src="images/cancel-icon.png"/>`;
     titleLabel.replaceWith(titleInput);
     inlineDiv.innerHTML = "";
     inlineDiv.append(prioritySelect, categorySelect, deadlineInput, saveButton, cancelButton);

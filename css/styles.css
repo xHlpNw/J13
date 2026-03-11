@@ -215,14 +215,6 @@ img {
     border-radius: var(--radius);
 }
 
-.inline-div.without-spaces.editing {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: start;
-    justify-content: start;
-}
-
 .modal {
     position: fixed;
     top: 0;
@@ -245,4 +237,29 @@ img {
 
 .hidden {
     display: none;
+}
+
+.without-spaces input, .without-spaces select {
+    background: var(--second-color);
+    border: none;
+    border-radius: var(--radius);
+    padding: calc(var(--pad) / 2) var(--pad);
+    color: var(--font-color);
+    width: auto;
+    max-width: 25%;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 0.5rem;
+}
+
+.without-spaces button {
+    box-sizing: border-box;
+    border-radius: 0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--pad) / 7);
+    width: 0.9rem;
+    aspect-ratio: 1 / 1;
+    background: transparent;
 }

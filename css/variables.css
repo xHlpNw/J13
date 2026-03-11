@@ -21,3 +21,7 @@
     --task-list-panel-color: #181c25;
     --task-panel-color: #181c25;
 }
+
+body.dark .icon-invertible {
+  filter: invert(1);
+}
