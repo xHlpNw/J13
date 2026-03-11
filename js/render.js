@@ -1,3 +1,5 @@
+let sortingSelect = document.getElementById("sorting");
+
 function createTaskElement(task) {
     let li = document.createElement("li");
     let priorityHtml = "";
@@ -134,7 +136,44 @@ function renderState() {
     state.categories.forEach((cat) => {
         addCategoryToSelect(cat);
     });
-    state.tasks.forEach((t) => {
-        renderTask(t);
-    })
+    renderAllTasks();
 }
+
+function sortTasks(tasks, mode) {
+    const copy = [...tasks];
+    if (mode === "priority-sort") {
+        const priorityOrder = { high: 1, medium: 2, low: 3, none: 4 };
+        copy.sort((a, b) =>
+            (priorityOrder[a.priority] || 5) - (priorityOrder[b.priority] || 5)
+        );
+    } else if (mode === "deadline-sort") {
+        copy.sort((a, b) => {
+            if (!a.deadline && !b.deadline) return 0;
+            if (!a.deadline) return 1;
+            if (!b.deadline) return -1;
+            return new Date(a.deadline) - new Date(b.deadline);
+        });
+    }
+    return copy;
+}
+
+function clearTaskLists() {
+    document.getElementById("to-do-list").innerHTML = "";
+    document.getElementById("in-progress-list").innerHTML = "";
+    document.getElementById("finished-list").innerHTML = "";
+}
+
+function renderAllTasks() {
+    clearTaskLists();
+    let tasks = sortTasks(state.tasks, state.sorting || "");
+    tasks.forEach(task => renderTask(task));
+
+    updateTaskCounts();
+}
+
+sortingSelect.addEventListener("change", () => {
+    state.sorting = sortingSelect.value;
+    saveState();
+    renderAllTasks(); 
+});
+

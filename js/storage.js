@@ -4,14 +4,19 @@ function saveState() {
 
 function loadState() {
     let saved = localStorage.getItem("appState");
-    let data = saved ? JSON.parse(saved) : { tasks: [], categories: [] };
+    let data = saved ? JSON.parse(saved) : { tasks: [], categories: [], sorting: "" };
     data.tasks = (data.tasks || []).map(t => new Task(t));
     data.categories = (data.categories || []).map(c => new Category(c.id, c.name, c.color));
+    data.sorting = data.sorting || "";
     return data;
 }
 
 state = loadState();
 
 document.addEventListener("DOMContentLoaded", () => {
+    const sortingSelect = document.getElementById("sorting");
+    if (sortingSelect && state.sorting) {
+        sortingSelect.value = state.sorting;
+    }
     renderState();
 });
