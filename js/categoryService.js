@@ -17,11 +17,11 @@ createBtn.addEventListener("click", () => {
         name,
         "#cccccc"
     );
-
     state.categories.push(category);
     addCategoryToSelect(category);
     modal.classList.add("hidden");
     input.value = "";
+    saveState();
 });
 
 function addCategoryToSelect(category) {

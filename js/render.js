@@ -35,6 +35,7 @@ function createTaskElement(task) {
         let index = state.tasks.findIndex(t => t.id === task.id);
         if (index > -1) state.tasks.splice(index, 1);
         li.remove();
+        saveState();
         updateTaskCounts();
     });
 
@@ -101,6 +102,7 @@ function startEditingTask(li, task) {
         task.deadline = deadlineInput.value || null;
         let newLi = createTaskElement(task);
         li.replaceWith(newLi);
+        saveState();
     });
     cancelButton.addEventListener("click", () => {
         let newLi = createTaskElement(task);
@@ -126,4 +128,13 @@ function updateTaskCounts() {
     if (finishedList && finishedCountLabel) {
         finishedCountLabel.textContent = finishedList.children.length;
     }
+}
+
+function renderState() {
+    state.categories.forEach((cat) => {
+        addCategoryToSelect(cat);
+    });
+    state.tasks.forEach((t) => {
+        renderTask(t);
+    })
 }

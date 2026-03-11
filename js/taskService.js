@@ -20,6 +20,7 @@ function createTaskFromForm() {
         deadline: deadline
     });
     state.tasks.push(task);
+    saveState();
     renderTask(task);
     clearTaskForm();
 }
@@ -32,7 +33,13 @@ function clearTaskForm() {
 }
 
 function renderTask(task) {
-    let column = document.getElementById("to-do-list");
+    const listIds = {
+        [Status.TODO]: "to-do-list",
+        [Status.IN_PROGRESS]: "in-progress-list",
+        [Status.DONE]: "finished-list"
+    };
+    const listId = listIds[task.status] || "to-do-list";
+    let column = document.getElementById(listId);
     let taskElement = createTaskElement(task);
     column.appendChild(taskElement);
     updateTaskCounts();

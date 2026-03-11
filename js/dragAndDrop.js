@@ -61,6 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             task.moveTo(Status.DONE);
                             break;
                     }
+                    if (typeof saveState === "function") {
+                        saveState();
+                    }
                 }
             }
             if (typeof updateTaskCounts === "function") {
