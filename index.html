@@ -22,10 +22,6 @@
             <option value="priority-sort">По приоритету</option>
             <option value="deadline-sort">По дедлайну</option>
         </select>
-        <select id="grouping">
-            <option value="">Без группировки</option>
-            <option value="category-group">По категории</option>
-        </select>
     </div>
 
     <section class="inline-div create-area">
@@ -47,11 +43,13 @@
     <div id="category-modal" class="modal hidden">
         <div class="modal-content">
             <h3>Новая категория</h3>
+            <div class="inline-div">
+                <input id="category-name" type="text" placeholder="Название категории">
+                <input id="category-color" type="color" value="#cccccc" title="Цвет категории">
 
-            <input id="category-name" type="text" placeholder="Название категории">
-
-            <button id="create-category-btn">Создать</button>
-            <button id="cancel-category-btn">Отмена</button>
+                <button id="create-category-btn"><img src="images/save-icon.png" class="icon-invertible"/></button>
+                <button id="cancel-category-btn"><img src="images/cancel-icon.png"/></button>
+            </div>
         </div>
     </div>
 

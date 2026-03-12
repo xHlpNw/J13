@@ -9,7 +9,9 @@ function createTaskElement(task) {
     }
     let categoryHtml = "";
     if (task.categoryId) {
-        categoryHtml = `<label name="task-category">${getCategoryName(task.categoryId)}</label>`;
+        let catColor = getCategoryColor(task.categoryId);
+        let textColor = (typeof isColorLight !== "undefined" && isColorLight(catColor)) ? "#333" : "#fff";
+        categoryHtml = `<label name="task-category" style="background-color: ${catColor}; color: ${textColor}">${getCategoryName(task.categoryId)}</label>`;
     }
     li.innerHTML = `
         <div class="task-panel">

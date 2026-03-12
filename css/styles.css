@@ -61,7 +61,7 @@ img {
 }
 
 .search-area {
-    width: 60%;
+    width: 45%;
 }
 
 .search-area input, .search-area select {
@@ -71,12 +71,12 @@ img {
     padding: calc(var(--pad) / 2) var(--pad);
     color: var(--font-color);
     box-sizing: border-box;
-    width: 22%;
+    width: 30%;
     outline: none;
 }
 
 .search-area input{
-    width: 50%;
+    width: 65%;
     padding-left: calc(var(--pad) * 2);
 }
 
@@ -209,8 +209,6 @@ img {
 }
 
 .without-spaces label[name="task-category"]{
-    background-color: var(--second-color);
-    color: var(--font-color);
     padding: calc(var(--pad) / 4) calc(var(--pad) / 2);
     border-radius: var(--radius);
 }
@@ -229,10 +227,45 @@ img {
 }
 
 .modal-content {
-    background: white;
+    background: var(--bg);
     padding: 20px;
     border-radius: 8px;
+    border: 1px var(--font-color) solid;
     min-width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content input {
+    background: var(--first-color);
+    border: none;
+    border-radius: var(--radius);
+    padding: calc(var(--pad) / 2) var(--pad);
+    color: var(--font-color);
+    width: 65%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.modal-content input[type="color"] {
+   width: 7.5%;
+   padding: calc(var(--pad) / 4);
+}
+
+.modal-content h3 {
+    padding-bottom: var(--pad);
+}
+
+.modal-content button {
+    box-sizing: border-box;
+    border-radius: 0%;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--pad) / 7);
+    aspect-ratio: 1 / 1;
+    background: transparent;
+    cursor: pointer;
+    border: none;
 }
 
 .hidden {
