@@ -30,7 +30,7 @@ function createTaskElement(task) {
             <div class="inline-div without-spaces">
                 ${priorityHtml}
                 ${categoryHtml}
-                <label name="task-deadline">${formatDate(task.deadline)}</label>
+                <label name="task-deadline" class="task-deadline ${isOverdue(task) ? 'overdue' : ''}">${formatDate(task.deadline)}</label>
             </div>
         </div>
     `;
@@ -194,3 +194,11 @@ searchInput.addEventListener("input", () => {
   renderAllTasks();
 });
 
+function isOverdue(task) {
+    if (!task.deadline) return false;
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let deadline = new Date(task.deadline);
+    deadline.setHours(0, 0, 0, 0);
+    return deadline < today && task.status !== Status.DONE;
+}

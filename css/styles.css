@@ -213,6 +213,10 @@ img {
     border-radius: var(--radius);
 }
 
+.without-spaces label.task-deadline.overdue {
+    color: red;
+}
+
 .modal {
     position: fixed;
     top: 0;
@@ -295,4 +299,14 @@ img {
     width: 0.9rem;
     aspect-ratio: 1 / 1;
     background: transparent;
+}
+
+.task-edit-title {
+    background: var(--second-color);
+    border: none;
+    border-radius: var(--radius);
+    padding: calc(var(--pad) / 2) var(--pad);
+    color: var(--font-color);
+    box-sizing: border-box;
+    text-align: start;
 }
