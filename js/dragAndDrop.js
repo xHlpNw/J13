@@ -69,6 +69,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (typeof updateTaskCounts === "function") {
                 updateTaskCounts();
             }
+            if (typeof renderState === "function") {
+                renderState();
+            }
         });
     });
     document

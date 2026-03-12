@@ -20,5 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchInput && state.search) {
         searchInput.value = state.search;
     }
+    state.categories.forEach((cat) => {
+        addCategoryToSelect(cat);
+    });
     renderState();
 });

@@ -152,6 +152,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    cursor: grab;
 }
 
 .redact-buttons {

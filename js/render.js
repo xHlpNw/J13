@@ -135,9 +135,6 @@ function updateTaskCounts() {
 }
 
 function renderState() {
-    state.categories.forEach((cat) => {
-        addCategoryToSelect(cat);
-    });
     renderAllTasks();
 }
 
@@ -189,9 +186,9 @@ sortingSelect.addEventListener("change", () => {
 });
 
 searchInput.addEventListener("input", () => {
-  state.search = searchInput.value.trim().toLowerCase();
-  saveState();
-  renderAllTasks();
+    state.search = searchInput.value.trim().toLowerCase();
+    saveState();
+    renderAllTasks();
 });
 
 function isOverdue(task) {
